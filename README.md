@@ -1,6 +1,14 @@
 # IsoLister
 
-WLX Lister plugin for [Total Commander](https://www.ghisler.com/) — fast disk image analysis in the viewer (F3 / Ctrl+Q), Rufus-style.
+[Русский](#русский) · [English](#english)
+
+[![Release](https://img.shields.io/github/v/release/chuikoff/ISO_Lister)](https://github.com/chuikoff/ISO_Lister/releases)
+[![License: MIT](https://img.shields.io/github/license/chuikoff/ISO_Lister)](LICENSE)
+[![Total Commander](https://img.shields.io/badge/Total%20Commander-WLX-green.svg)](https://www.ghisler.com/)
+[![Windows](https://img.shields.io/badge/Windows-x86%20%7C%20x64-lightgrey.svg)](#)
+
+Плагин просмотра (WLX) для Total Commander: быстрый анализ образов дисков в Lister (F3 / Ctrl+Q) без монтирования, в стиле Rufus.  
+Lister (WLX) plugin for [Total Commander](https://www.ghisler.com/) — fast disk image analysis in the viewer (F3 / Ctrl+Q), Rufus-style.
 
 ---
 
@@ -10,7 +18,7 @@ WLX Lister plugin for [Total Commander](https://www.ghisler.com/) — fast disk 
 
 **IsoLister** — плагин просмотра (Lister) для Total Commander. Анализирует образы дисков **без монтирования**: показывает тип ФС, загрузочность, редакции Windows, дистрибутив Linux, разметку raw-образов и структуру Apple DMG. Работает в полном Lister (**F3**) и в быстром просмотре (**Ctrl+Q**).
 
-### Внешний вид (v1.2.0)
+### Внешний вид
 
 | Windows ISO | Linux ISO |
 |---|---|
@@ -35,6 +43,10 @@ WLX Lister plugin for [Total Commander](https://www.ghisler.com/) — fast disk 
 | `.wim` / `.esd` | Windows Imaging | Standalone WIM/ESD: MSWIM, число образов, таблица редакций |
 | `.dmg` | Apple UDIF | koly/blkx, GPT, HFS+/APFS, EFI, версия установщика macOS |
 
+### Использование
+
+Откройте образ в Total Commander: **F3** — полный Lister, **Ctrl+Q** — быстрый просмотр. Поиск: **Ctrl+F** / **F7**. **Ctrl+A / Ctrl+C** копируют текстовый отчёт.
+
 ### Что показывает отчёт
 
 **Сводка (как Rufus)** — в начале отчёта:
@@ -52,9 +64,14 @@ WLX Lister plugin for [Total Commander](https://www.ghisler.com/) — fast disk 
 
 В **Ctrl+Q** выводится **компактная сводка** (без PVD/UDF и технических таблиц); отключается через `CompactQuickView=0`. Настройка TC `ShrinkBitmap` («вписать в окно») на объём отчёта не влияет.
 
+### Требования
+
+- Total Commander **32- или 64-бит** (в архиве `IsoLister.wlx` и `IsoLister.wlx64`).
+- Windows.
+
 ### Установка
 
-1. Скачайте [последний релиз](https://github.com/chuikoff/ISO_Lister/releases): `ISO_Lister_v1.2.4.zip`.
+1. Скачайте [последний релиз](https://github.com/chuikoff/ISO_Lister/releases): `ISO_Lister_v<версия>.zip`.
 2. Откройте архив в Total Commander — появится диалог автоустановки (`pluginst.inf`).
 3. Путь по умолчанию: `%COMMANDER_PATH%\Plugins\ISO_Lister\`.
 4. **Полностью перезапустите Total Commander.**
@@ -74,7 +91,7 @@ WLX Lister plugin for [Total Commander](https://www.ghisler.com/) — fast disk 
   LICENSE
 ```
 
-### `.img` и конфликт с Imagine / IrfanView
+### Ограничения: `.img` и конфликт с Imagine / IrfanView
 
 Total Commander классифицирует `.img` как **MULTIMEDIA** (картинки). Плагины без `MULTIMEDIA` в detect для таких файлов **игнорируются**.
 
@@ -117,7 +134,7 @@ EXT="ISO" | EXT="DMG" | (MULTIMEDIA & EXT="IMG" & [510]=85 & [511]=170) | ... | 
 
 Тёмная тема (по порядку): `[IsoLister] Theme=auto|light|dark` → прежний `Dark=0|1` (`2` = авто) → флаг тёмного режима, который передаёт TC 11+ → для старых TC прежняя эвристика (`[Configuration] DarkMode`, `[Lister] BgColor`, яркость окна Lister). Тема Windows **не** используется — у TC свой переключатель `cm_SwitchDarkMode`.
 
-Вид (v1.2.0): owner-drawn окно в стиле APK Lister — шапка, плитки, секции; данные те же, что в текстовом отчёте, копирование отдаёт отчёт без изменений.
+Вид: owner-drawn окно в стиле APK Lister — шапка, плитки, секции; данные те же, что в текстовом отчёте, копирование отдаёт отчёт без изменений.
 
 Поиск в Lister: **Ctrl+F** / F7 (ListSearchText).
 
@@ -133,7 +150,7 @@ DebugLog=0
 ; Theme=auto|light|dark (v1.2.0+, приоритетнее Dark)
 ```
 
-### Сборка из исходников
+### Сборка
 
 Код: `IsoLister.cpp` — анализ и текстовый отчёт; `IsoModel.cpp` — разбор отчёта для вида; `IsoView.cpp` — отрисовка; `IsoPlugin.cpp` — WLX-экспорты.
 
@@ -150,6 +167,12 @@ MSBuild IsoLister.sln /p:Configuration=Release /p:Platform=x86
 
 Упаковка ZIP: `.\installer\pack_release.ps1`
 
+### Тесты
+
+```powershell
+.\test\run_test.ps1
+```
+
 ### Лицензия
 
 MIT — см. [LICENSE](LICENSE).
@@ -162,7 +185,7 @@ MIT — см. [LICENSE](LICENSE).
 
 **IsoLister** is a Total Commander Lister (WLX) plugin. It inspects disk images **without mounting**: filesystem type, boot capability, Windows editions, Linux distro metadata, raw partition layout, and Apple DMG structure. Works in full Lister (**F3**) and Quick View (**Ctrl+Q**).
 
-### Look (v1.2.0)
+### Look
 
 Screenshots: see the Russian section above (`docs/windows.png`, `docs/linux.png`, `docs/dark.png`, `docs/narrow.png`).
 
@@ -183,6 +206,10 @@ Screenshots: see the Russian section above (`docs/windows.png`, `docs/linux.png`
 | `.wim` / `.esd` | Windows Imaging | Standalone WIM/ESD: MSWIM, image count, editions table |
 | `.dmg` | Apple UDIF | koly/blkx, GPT, HFS+/APFS, EFI, macOS installer version |
 
+### Usage
+
+Open an image in Total Commander: **F3** — full Lister, **Ctrl+Q** — Quick View. Search: **Ctrl+F** / **F7**. **Ctrl+A / Ctrl+C** copy the text report.
+
 ### Report contents
 
 **Summary (Rufus-style)** at the top:
@@ -200,9 +227,14 @@ Screenshots: see the Russian section above (`docs/windows.png`, `docs/linux.png`
 
 **Ctrl+Q** shows a **compact summary** only (no PVD/UDF technical blocks); set `CompactQuickView=0` to get the full report there too. TC's `ShrinkBitmap` (fit to window) setting does not affect the report.
 
+### Requirements
+
+- **32- or 64-bit** Total Commander (the archive contains `IsoLister.wlx` and `IsoLister.wlx64`).
+- Windows.
+
 ### Installation
 
-1. Download the [latest release](https://github.com/chuikoff/ISO_Lister/releases): `ISO_Lister_v1.2.4.zip`.
+1. Download the [latest release](https://github.com/chuikoff/ISO_Lister/releases): `ISO_Lister_v<version>.zip`.
 2. Open the ZIP in Total Commander — auto-install dialog appears (`pluginst.inf`).
 3. Default path: `%COMMANDER_PATH%\Plugins\ISO_Lister\`.
 4. **Restart Total Commander completely.**
@@ -222,7 +254,7 @@ The package includes both `IsoLister.wlx` (32-bit TC) and `IsoLister.wlx64` (64-
   LICENSE
 ```
 
-### `.img` vs Imagine / IrfanView
+### Limitations: `.img` vs Imagine / IrfanView
 
 Total Commander treats `.img` as **MULTIMEDIA** (images). Plugins without `MULTIMEDIA` in the detect string are **skipped** for such files.
 
@@ -265,7 +297,7 @@ UI language: if `Language=RUS` or `Language=ENG` is set under `[IsoLister]`, it 
 
 Dark theme (in order): `[IsoLister] Theme=auto|light|dark` → legacy `Dark=0|1` (`2` = auto) → the dark-mode flag TC 11+ passes to the plugin → for older TC the previous heuristic (`[Configuration] DarkMode`, `[Lister] BgColor`, Lister window brightness). The Windows theme is **not** used — TC has its own `cm_SwitchDarkMode`.
 
-View (v1.2.0): owner-drawn window in the APK Lister style — hero, tiles, sections; the data is exactly the text report, and copying returns that report unchanged.
+View: owner-drawn window in the APK Lister style — hero, tiles, sections; the data is exactly the text report, and copying returns that report unchanged.
 
 Search in Lister: **Ctrl+F** / F7 (`ListSearchText`).
 
@@ -281,7 +313,7 @@ DebugLog=0
 ; Theme=auto|light|dark (v1.2.0+, overrides Dark)
 ```
 
-### Build from source
+### Build
 
 Code: `IsoLister.cpp` — analysis and the text report; `IsoModel.cpp` — parses the report for the view; `IsoView.cpp` — drawing; `IsoPlugin.cpp` — WLX exports.
 
@@ -307,3 +339,12 @@ Package ZIP: `.\installer\pack_release.ps1`
 ### License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+## Support / Поддержка
+
+Если модуль помог — можно поддержать автора на Boosty.  
+If this module helped you, you can support the author on Boosty:
+
+**[Поддержать на Boosty / Support on Boosty](https://boosty.to/chuikoff)**
