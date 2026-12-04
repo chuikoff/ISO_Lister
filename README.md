@@ -7,8 +7,8 @@
 [![Total Commander](https://img.shields.io/badge/Total%20Commander-WLX-green.svg)](https://www.ghisler.com/)
 [![Windows](https://img.shields.io/badge/Windows-x86%20%7C%20x64-lightgrey.svg)](#)
 
-Плагин просмотра (WLX) для Total Commander: быстрый анализ образов дисков в Lister (F3 / Ctrl+Q) без монтирования, в стиле Rufus.  
-Lister (WLX) plugin for [Total Commander](https://www.ghisler.com/) — fast disk image analysis in the viewer (F3 / Ctrl+Q), Rufus-style.
+Плагин просмотра (WLX) для Total Commander: разбирает образы дисков по F3 / Ctrl+Q без монтирования, в стиле Rufus.  
+Lister (WLX) plugin for [Total Commander](https://www.ghisler.com/): analyses disk images on F3 / Ctrl+Q without mounting, Rufus-style.
 
 ---
 
@@ -23,13 +23,13 @@ Lister (WLX) plugin for [Total Commander](https://www.ghisler.com/) — fast dis
 | Windows ISO | Linux ISO |
 |---|---|
 | ![Windows ISO](docs/windows.png) | ![Linux ISO](docs/linux.png) |
-| **Тёмная тема** | **Узкое окно** |
+| Тёмная тема | Узкое окно |
 | ![Тёмная тема](docs/dark.png) | ![Узкое окно](docs/narrow.png) |
 
-- **Шапка** в цвете системы (Windows — синий, Ubuntu — оранжевый, Debian — красный, Alpine — тёмно-синий…, остальные — цвет по метке): название ОС/редакции или метка тома, строка «формат · размер · ФС · загрузочный», плашка с ключевым фактом (x64 · BIOS + UEFI).
-- **Шесть плиток**: ОС, сборка/версия, архитектура, загрузка (BIOS/UEFI, предупреждение Secure Boot), размер, редакции/обходы Win11 (для raw-образов — разметка, разделы, ФС, неразмечено).
-- **Секции в две колонки** (одна — уже 700 px), таблицы (редакции WIM, крупнейшие файлы, список файлов, Boot Catalog) — на всю ширину. Статусы ✅/❌/⚠️ — цветные точки.
-- **Ctrl+A / Ctrl+C** копируют тот же текстовый отчёт, что и раньше; клик/Shift/протяжка выделяют строки, ПКМ — «Копировать значение/строку/всё».
+- Шапка в цвете системы (Windows — синий, Ubuntu — оранжевый, Debian — красный, Alpine — тёмно-синий…, остальные — цвет по метке): название ОС/редакции или метка тома, строка «формат · размер · ФС · загрузочный», плашка с ключевым фактом (x64 · BIOS + UEFI).
+- Шесть плиток: ОС, сборка/версия, архитектура, загрузка (BIOS/UEFI, предупреждение Secure Boot), размер, редакции/обходы Win11 (для raw-образов — разметка, разделы, ФС, неразмечено).
+- Секции в две колонки (одна — уже 700 px), таблицы (редакции WIM, крупнейшие файлы, список файлов, Boot Catalog) — на всю ширину. Статусы ✅/❌/⚠️ — цветные точки.
+- Ctrl+A / Ctrl+C копируют тот же текстовый отчёт, что и раньше; клик/Shift/протяжка выделяют строки, ПКМ — «Копировать значение/строку/всё».
 - Поиск TC (**F7**) подсвечивает совпадение и прокручивает к нему; плитки перестраиваются 6 → 3 → 2; учитывается DPI монитора.
 
 ### Поддерживаемые форматы
@@ -45,7 +45,7 @@ Lister (WLX) plugin for [Total Commander](https://www.ghisler.com/) — fast dis
 
 ### Использование
 
-Откройте образ в Total Commander: **F3** — полный Lister, **Ctrl+Q** — быстрый просмотр. Поиск: **Ctrl+F** / **F7**. **Ctrl+A / Ctrl+C** копируют текстовый отчёт.
+Откройте образ в Total Commander. F3 запускает полный Lister, Ctrl+Q — быстрый просмотр. Поиск: Ctrl+F или F7. Ctrl+A и Ctrl+C копируют текстовый отчёт.
 
 ### Что показывает отчёт
 
@@ -175,7 +175,7 @@ MSBuild IsoLister.sln /p:Configuration=Release /p:Platform=x86
 
 ### Лицензия
 
-MIT — см. [LICENSE](LICENSE).
+MIT, текст в файле [LICENSE](LICENSE).
 
 ---
 
@@ -189,10 +189,10 @@ MIT — см. [LICENSE](LICENSE).
 
 Screenshots: see the Russian section above (`docs/windows.png`, `docs/linux.png`, `docs/dark.png`, `docs/narrow.png`).
 
-- **Hero band** in the system's colour (Windows blue, Ubuntu orange, Debian red, Alpine dark blue…, otherwise a colour derived from the label): OS/edition or volume label, "format · size · FS · bootable" line, and a pill with the key fact (x64 · BIOS + UEFI).
-- **Six tiles**: OS, build/version, architecture, boot (BIOS/UEFI, Secure Boot warning), size, editions/Win11 bypasses (raw disk images: layout, partitions, file systems, unallocated).
-- **Two-column sections** (one column below 700 px); tables (WIM editions, largest files, file list, Boot Catalog) span the full width. ✅/❌/⚠️ become coloured dots.
-- **Ctrl+A / Ctrl+C** copy the same plain-text report as before; click/Shift/drag select rows, right-click offers copy value/line/all.
+- Hero band in the system's colour (Windows blue, Ubuntu orange, Debian red, Alpine dark blue…, otherwise a colour derived from the label): OS/edition or volume label, "format · size · FS · bootable" line, and a pill with the key fact (x64 · BIOS + UEFI).
+- Six tiles: OS, build/version, architecture, boot (BIOS/UEFI, Secure Boot warning), size, editions/Win11 bypasses (raw disk images: layout, partitions, file systems, unallocated).
+- Two-column sections (one column below 700 px); tables (WIM editions, largest files, file list, Boot Catalog) span the full width. ✅/❌/⚠️ become coloured dots.
+- Ctrl+A / Ctrl+C copy the same plain-text report as before; click/Shift/drag select rows, right-click offers copy value/line/all.
 - TC search (**F7**) highlights and scrolls to the match; tiles reflow 6 → 3 → 2; per-monitor DPI aware.
 
 ### Supported formats
@@ -208,7 +208,7 @@ Screenshots: see the Russian section above (`docs/windows.png`, `docs/linux.png`
 
 ### Usage
 
-Open an image in Total Commander: **F3** — full Lister, **Ctrl+Q** — Quick View. Search: **Ctrl+F** / **F7**. **Ctrl+A / Ctrl+C** copy the text report.
+Open an image in Total Commander. F3 starts the full Lister, Ctrl+Q starts Quick View. Search: Ctrl+F or F7. Ctrl+A and Ctrl+C copy the text report.
 
 ### Report contents
 
@@ -338,7 +338,7 @@ Package ZIP: `.\installer\pack_release.ps1`
 
 ### License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
 ---
 
